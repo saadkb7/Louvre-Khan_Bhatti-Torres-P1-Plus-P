@@ -1,1 +1,2 @@
-def_lire_personnages(employe
+def lire_personages(visiteurs):
+    print(visiteurs)
