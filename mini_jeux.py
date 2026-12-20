@@ -1,5 +1,4 @@
 import random
-import unicodedata
 from utils import charger_fichier
 
 
@@ -13,13 +12,22 @@ def _charger_enigme(identifiant):
 
 def _normaliser(texte):
     texte = texte.strip().lower()
-    texte = unicodedata.normalize("NFD", texte)
-    resultat = ""
-    for caractere in texte:
-        if not ("\u0300" <= caractere <= "\u036f"):
-            resultat = resultat + caractere
-    return resultat
-
+    texte = texte.replace("é", "e")
+    texte = texte.replace("è", "e")
+    texte = texte.replace("ê", "e")
+    texte = texte.replace("ë", "e")
+    texte = texte.replace("à", "a")
+    texte = texte.replace("â", "a")
+    texte = texte.replace("ä", "a")
+    texte = texte.replace("î", "i")
+    texte = texte.replace("ï", "i")
+    texte = texte.replace("ô", "o")
+    texte = texte.replace("ö", "o")
+    texte = texte.replace("ù", "u")
+    texte = texte.replace("û", "u")
+    texte = texte.replace("ü", "u")
+    texte = texte.replace("ç", "c")
+    return texte
 
 def enigme_logique(detective):
     enigme = _charger_enigme("E01")

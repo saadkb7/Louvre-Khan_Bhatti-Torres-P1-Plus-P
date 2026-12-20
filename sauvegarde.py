@@ -6,12 +6,11 @@ def verifier():
     fichier = chemin("sauvegarde.json")
     if not os.path.exists(fichier):
         return False
-
-    if os.path.getsize(fichier) == 0:
+    with open(fichier, "r", encoding="utf-8") as f:
+        contenu = f.read()
+    if contenu.strip() == "":
         return False
-
     donnees = charger_fichier("sauvegarde.json")
-
     for cle in ["detective", "contexte", "verite"]:
         if cle not in donnees:
             return False
