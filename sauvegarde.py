@@ -14,7 +14,7 @@ def verifier():
 
     for cle in ["detective", "contexte", "verite"]:
         if cle not in donnees:
-            return false
+            return False
         if donnees[cle] == None:
             return False
     return True
@@ -28,7 +28,7 @@ def sauvegarder(detective, contexte, verite):
         "detective": detective,
         "contexte": contexte,
         "verite": verite,
-        "sauvegarde_le": time.strftime("%d/%m/%Y %H:%M:%")
+        "sauvegarde_le": time.strftime("%d/%m/%Y %H:%M:%S")
 
     }
     ecrire_json(donnees, "sauvegarde.json")
