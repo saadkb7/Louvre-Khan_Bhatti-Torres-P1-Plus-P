@@ -1,6 +1,36 @@
 {
-  "detective": null,
-  "contexte": null,
-  "verite": null,
-  "sauvegarde_le": null
+    "detective": {
+        "nom": "adam",
+        "chapitre": 3,
+        "score": 10,
+        "suspects_identifies": [],
+        "indices_trouves": [
+            "I01"
+        ]
+    },
+    "contexte": {
+        "interroges": []
+    },
+    "verite": {
+        "coupable_principal": null,
+        "complice": null,
+        "type_affaire": "faux_vol",
+        "innocente": null,
+        "vol_au_depart": 20600000,
+        "scores_de_base": {
+            "V01": 24,
+            "V02": 26,
+            "V03": 20,
+            "V04": 20,
+            "V05": 13,
+            "V06": 21,
+            "V07": 21,
+            "E01": 17,
+            "E02": 17,
+            "E03": 13,
+            "E04": 29,
+            "E05": 12
+        }
+    },
+    "sauvegarde_le": "31/12/2026 17:39:36"
 }

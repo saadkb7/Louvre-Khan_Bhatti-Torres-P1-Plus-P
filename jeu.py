@@ -233,6 +233,52 @@ def _chapitre6(detective, contexte, verite):
     _conclure(detective, contexte, verite, accuse, complice)
 
 
+def debuter_enquete(detective):
+    reprise = False
+
+    if verifier():
+        choix = input("Reprendre la partie sauvegardée ? (oui/non) : ").strip().lower()
+
+        while choix != "oui" and choix != "non":
+            choix = input("Répondez oui ou non : ").strip().lower()
+
+        if choix == "oui":
+            detective, contexte, verite = charger()
+            reprise = True
+            _afficher_etat(detective, verite)
+
+    if not reprise:
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+
+    if detective["chapitre"] == 1:
+        _chapitre1(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+        entrer()
+
+    if detective["chapitre"] == 2:
+        _chapitre2(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+        entrer()
+
+    if detective["chapitre"] == 3:
+        _chapitre3(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+        entrer()
+
+    if detective["chapitre"] == 4:
+        _chapitre4(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+        entrer()
+
+    if detective["chapitre"] == 5:
+        _chapitre5(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+        entrer()
+
+    if detective["chapitre"] == 6:
+        _chapitre6(detective, contexte, verite)
+        effacer()
 def _conclure(detective, contexte, verite, code_accuse, code_complice):
     coupable = verite["coupable_principal"]
     complice = verite["complice"]
@@ -303,51 +349,3 @@ def _conclure(detective, contexte, verite, code_accuse, code_complice):
     print("Rapport final enregistré dans data/rapport_final.txt")
     print("Journal enregistré dans data/journal_enquete.txt")
     print("Merci d'avoir enquêté, Détective", detective["nom"])
-
-
-def debuter_enquete(detective):
-    reprise = False
-
-    if verifier():
-        choix = input("Reprendre la partie sauvegardée ? (oui/non) : ").strip().lower()
-
-        while choix != "oui" and choix != "non":
-            choix = input("Répondez oui ou non : ").strip().lower()
-
-        if choix == "oui":
-            detective, contexte, verite = charger()
-            reprise = True
-            _afficher_etat(detective, verite)
-
-    if not reprise:
-        verite = _generer_partie()
-        contexte = {"interroges": []}
-
-    if detective["chapitre"] == 1:
-        _chapitre1(detective, contexte, verite)
-        sauvegarder(detective, contexte, verite)
-        entrer()
-
-    if detective["chapitre"] == 2:
-        _chapitre2(detective, contexte, verite)
-        sauvegarder(detective, contexte, verite)
-        entrer()
-
-    if detective["chapitre"] == 3:
-        _chapitre3(detective, contexte, verite)
-        sauvegarder(detective, contexte, verite)
-        entrer()
-
-    if detective["chapitre"] == 4:
-        _chapitre4(detective, contexte, verite)
-        sauvegarder(detective, contexte, verite)
-        entrer()
-
-    if detective["chapitre"] == 5:
-        _chapitre5(detective, contexte, verite)
-        sauvegarder(detective, contexte, verite)
-        entrer()
-
-    if detective["chapitre"] == 6:
-        _chapitre6(detective, contexte, verite)
-        effacer()
